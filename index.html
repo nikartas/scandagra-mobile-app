@@ -1316,10 +1316,8 @@ window.DATA = {
 
   const clientObj = () => D.clients.find((c) => c.id === S.client);
   const ctx = (opts = {}) => {
-    const c = clientObj();
-    const chip = `<button class="client" data-act="pick-client" aria-haspopup="dialog" aria-label="Client: ${esc(c ? c.name : 'not selected')}. Change client">${I('briefcase', 'sm')}<span>${esc(c ? c.name : 'Select a client')}<\/span>${I('chevd', 'sm')}<\/button>`;
     const banner = S.banner && !S.dataConfirmed && !opts.noBanner ? `<div class="banner" role="note">${I('alert', 'sm')}<span class="t">Your personal data needs to be updated<\/span><button class="link" data-act="check-data">Check data<\/button><button class="iconbtn" data-act="hide-banner" aria-label="Hide message">${I('x', 'sm')}<\/button><\/div>` : '';
-    if (opts.noChip && !banner) return ''; const row = opts.extra ? `<div class="ctx-row">${chip}${opts.extra}<\/div>` : chip; return `<div class="ctx">${opts.noChip ? '' : row}${banner}<\/div>`;
+    if (!opts.extra && !banner) return ''; const row = opts.extra ? `<div class="ctx-row">${opts.extra}<\/div>` : ''; return `<div class="ctx">${row}${banner}<\/div>`;
   };
   const foot = () => `<div class="foot"><button data-act="legal" data-t="Privacy policy">Privacy policy<\/button><button data-act="legal" data-t="Conditions">Conditions<\/button><span>2026 © SCANDAGRA<\/span><\/div>`;
   const sbar = (a, total) => { const p = total ? Math.max(0, Math.min(100, (a / total) * 100)) : 0; return `<div class="sbar" role="img" aria-label="${Math.round(p)}%"><i class="a" style="width:${p}%"><\/i><\/div>`; };
@@ -1638,7 +1636,7 @@ window.DATA = {
 
   SCREENS.missing = () => SCREENS.information();
 
-  /* Home header: greeting + client switcher (Revolut Business “Businesses”, Jobber greeting) + notifications */
+  /* Main-section header: keep the current client switcher in a consistent top-level position. */
   const homeHeader = () => { const c = clientObj();
     return `<header class="topbar hh"><button class="hh-client" data-act="pick-client" aria-haspopup="dialog" aria-label="Client: ${esc(c ? c.name : 'not selected')}. Change client"><span>${esc(c ? c.name : 'Select a client')}<\/span>${I('chevd', 'sm')}<\/button>
       <button class="iconbtn" data-act="user-menu" aria-label="Account menu" aria-haspopup="dialog"><span class="avatar">${D.user.initials}<\/span><\/button><\/header>`; };
@@ -1953,7 +1951,7 @@ window.DATA = {
     let title = S.screen === 'information' || S.screen === 'missing' ? (S.params.t || 'Information') : S.screen === 'growing-item' ? S.params.n : S.screen === 'article' ? 'News' : S.screen === 'offer' ? 'Offers' : S.screen === 'order-docs' ? (S.params.kind || 'Documents') : TITLES[S.screen];
     { const fk = Object.keys(FORM_SCREEN).find((k) => FORM_SCREEN[k] === S.screen); if (fk && S.params.id) title = FORM[fk].t[1]; }
     root.innerHTML = `<div class="app">
-      ${S.screen === 'home' ? homeHeader() : `<header class="topbar">${isTop ? `<span class="logo">${LOGO}<span>SCANDAGRA<\/span><\/span>` : `<button class="iconbtn back" data-act="back" aria-label="Back">${I('back')}<\/button><span class="title">${esc(FT_PAGES.includes(S.screen) ? 'Farmer tool' : title)}<\/span>`}
+      ${isTop ? homeHeader() : `<header class="topbar"><button class="iconbtn back" data-act="back" aria-label="Back">${I('back')}<\/button><span class="title">${esc(FT_PAGES.includes(S.screen) ? 'Farmer tool' : title)}<\/span>
         ${FT_ALL.includes(S.screen) && S.screen !== 'ft-howto' ? `<button class="iconbtn" data-act="go" data-s="ft-howto" aria-label="How to use?">${I('info')}<\/button>` : ''}<button class="iconbtn" data-act="user-menu" aria-label="Account menu" aria-haspopup="dialog"><span class="avatar">${D.user.initials}<\/span><\/button><\/header>`}
       <main id="main" tabindex="-1">${content}<\/main>
       <nav class="bnav" aria-label="Main">${TABS.filter((t) => t.id !== 'more').map((t) => `<button data-act="tab" data-t="${t.id}" ${t.id === tabId ? 'aria-current="page"' : ''}><span class="pill">${I(t.icon)}<\/span><span>${t.label}<\/span><\/button>`).join('')}
