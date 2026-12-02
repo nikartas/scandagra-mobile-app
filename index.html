@@ -1908,6 +1908,7 @@ window.DATA = {
       case 'login-lang': S.lang = S.lang === 'lt' ? 'en' : 'lt'; return render();
       case 'login-tab': S.params = { eid: b.dataset.eid === '1' }; render(); $(`[data-act="login-tab"][data-eid="${b.dataset.eid}"]`).focus(); return;
       case 'login-eid': await working(b, '…', 900); S.screen = 'home'; S.client = null; return render();
+      case 'demo-login': S.client = 'demo-farm'; S.screen = 'home'; S.stack = []; return render();
       case 'toggle-pw': { const p = $('#l-p'); const show = p.type === 'password'; p.type = show ? 'text' : 'password'; b.innerHTML = I(show ? 'eyeoff' : 'eye'); b.setAttribute('aria-pressed', show); b.setAttribute('aria-label', L[S.lang][show ? 'hide' : 'show']); return; }
       case 'forgot': return toast(L[S.lang].forgotDone);
     }
