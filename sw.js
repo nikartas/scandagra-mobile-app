@@ -1,4 +1,4 @@
-const CACHE = 'scandagra-mobile-v4';
+const CACHE = 'scandagra-mobile-v5';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icons/scandagra.svg'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(CORE)));
