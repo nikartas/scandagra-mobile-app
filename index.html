@@ -1003,7 +1003,7 @@ body{font-family:var(--font-family);background:var(--color-bg)}
 .hh{padding-left:16px}
 .hh-client{display:flex;align-items:center;gap:8px;min-width:0;max-width:calc(100% - 60px);min-height:44px;padding:0;border:0;background:none;color:var(--color-text);font:var(--text-title);cursor:pointer}
 .hh-client span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.mobile-kpi{padding:20px;margin:0 0 12px;background:var(--color-surface);border-radius:var(--radius-card);box-shadow:var(--shadow-card)}
+.mobile-kpi{padding:16px;margin:0 0 12px;background:var(--color-surface);border-radius:var(--radius-card);box-shadow:var(--shadow-card)}
 .mobile-kpi-top{display:flex;align-items:center;gap:10px;min-height:44px}
 .mobile-kpi-top .label{flex:1;font:var(--text-caption-strong);letter-spacing:.04em;text-transform:uppercase;color:var(--color-text-secondary)}
 .kpi-icon{width:44px;height:44px;display:grid;place-items:center;flex:none;border-radius:12px}
@@ -1015,13 +1015,38 @@ body{font-family:var(--font-family);background:var(--color-bg)}
 .mobile-kpi-value.neg{color:var(--color-error-text)}
 .kpi-unit{font:var(--text-small-strong);letter-spacing:var(--text-small-strong-tracking);color:var(--color-text-secondary)}
 .mobile-kpi-description{margin:4px 0 8px;font:var(--text-body);color:var(--color-text-secondary)}
-.mobile-kpi .link{margin-top:6px;color:var(--color-brand)}
+.mobile-kpi .link{min-height:44px;margin:0 0 -20px;padding:0;color:var(--color-brand);text-decoration:none}
+.mobile-kpi .link .ico{margin-left:4px}
+.credit-description{margin:0 0 8px}
 .kpi-progress{height:8px;margin-top:12px;overflow:hidden;border-radius:999px;background:var(--color-track)}
 .kpi-progress span{display:block;height:100%;border-radius:inherit;background:var(--color-brand)}
 .kpi-meta{display:flex;justify-content:space-between;gap:12px;margin-top:8px;color:var(--color-text-secondary);font:var(--text-caption)}
-.home-shortcuts{margin-top:24px}
-.home-shortcuts .sec-h,.home-orders .sec-h,.home-categories .sec-h{margin-bottom:12px}
-.home-shortcuts .qa{margin:0;padding:16px 8px;background:var(--color-surface);border-radius:var(--radius-card);box-shadow:var(--shadow-card)}
+.home-shortcuts{margin-top:16px}
+.home-shortcuts .qa{margin:0;padding:0;background:transparent;border-radius:0;box-shadow:none}
+.home-orders{margin-top:16px}
+.home-orders .sec-h{margin-bottom:12px}
+.quick-links{display:grid;align-items:start;gap:4px}
+.quick-links.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.quick-links.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.quick-links.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.quick-links.qa button{min-width:0;min-height:108px;padding:4px 2px;gap:8px;justify-content:flex-start;font:var(--text-quick-link);line-height:18px;white-space:normal}
+.quick-links.qa .qc{width:56px;height:56px;display:grid;place-items:center;flex:none;margin:0 auto;border-radius:var(--radius-round);background:var(--color-brand-tint);color:var(--color-brand)}
+.quick-links.qa .qc .ico{width:24px;height:24px}
+.home-order-list{margin-top:12px;overflow:visible}
+.order-summary{margin:0 0 12px;padding:16px;border:1px solid var(--color-border);border-radius:14px;background:var(--color-surface);box-shadow:none}
+.order-summary .rec-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.order-number{min-width:44px;min-height:24px;padding:0;border:0;background:none;color:var(--color-brand);font:var(--text-small-strong);text-align:left;cursor:pointer}
+.order-product{display:block;width:100%;margin:8px 0 0;padding:0;border:0;background:none;color:var(--color-text);font:var(--text-title);text-align:left;cursor:pointer}
+.order-summary-rows{display:grid;gap:4px;margin-top:8px}
+.order-summary-rows>div{display:flex;align-items:baseline;justify-content:space-between;gap:12px;font:var(--text-small)}
+.order-summary-rows span{color:var(--color-text-secondary)}
+.order-summary-rows b{font:var(--text-small);font-variant-numeric:tabular-nums;text-align:right}
+.order-summary .x-btn{display:flex;align-items:center;justify-content:center;min-height:44px;width:100%;margin-top:4px;color:var(--color-brand);font:var(--text-small-strong);text-decoration:none}
+.order-summary .x-btn .ico{margin-left:6px}
+.order-summary .x-body{margin-top:4px}
+.orders-pagination{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:12px 0 0;color:var(--color-text-secondary);font:var(--text-caption)}
+.page-size{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:120px;min-height:44px;padding:0 8px 0 12px;border:1px solid var(--color-border);border-radius:10px;background:var(--color-surface);color:var(--color-text);font:var(--text-small);cursor:pointer}
+.all-orders-link{min-height:44px;margin-top:4px;color:var(--color-brand);font:var(--text-small-bold);text-decoration:none}
 .qa button{font:var(--text-quick-link);letter-spacing:var(--text-quick-link-tracking)}
 .qa .qc{background:var(--color-surface-subtle);color:var(--color-brand);border-radius:12px}
 .home-orders{margin-top:24px}
@@ -1030,10 +1055,20 @@ body{font-family:var(--font-family);background:var(--color-bg)}
 .home-categories{margin-top:24px}
 .banner{position:relative;align-items:flex-start;gap:12px;padding:16px 12px 16px 16px;border:1px solid var(--color-border);border-left:3px solid var(--color-brand);border-radius:4px;background:var(--color-surface);box-shadow:var(--shadow-card);color:var(--color-text);font:var(--text-body)}
 .banner .ico{width:24px;height:24px;flex:none;color:var(--color-brand)}
+.banner-copy{display:flex;flex:1;min-width:0;flex-direction:column;align-items:flex-start;gap:4px}
 .banner .t{font:var(--text-title);color:var(--color-text)}
-.banner button.link{min-height:36px;color:var(--color-brand);font:var(--text-small-bold)}
+.banner-desc{font:var(--text-body);color:var(--color-text-secondary)}
+.banner button.link{min-height:36px;margin-top:2px;padding:0;color:var(--color-brand);font:var(--text-small-bold);text-decoration:underline;text-underline-offset:2px}
 .banner .iconbtn{width:36px;height:36px;color:var(--color-text-secondary)}
-@media(max-width:390px){.mobile-kpi{padding:18px}.home-shortcuts .qa{padding:12px 4px}.qa{gap:4px}.qa button{font:var(--text-quick-link)}.qa .qc{width:40px;height:40px}}
+@media(max-width:390px){.mobile-kpi{padding:14px}.quick-links{gap:2px}.quick-links.qa button{padding:4px 0;font:var(--text-quick-link)}.quick-links.qa .qc{width:52px;height:52px}}
+/* Final mobile layout overrides match the measured Figma spacing and shortcut treatment. */
+.home-orders{margin-top:16px}
+.home-order-list{margin-top:12px;overflow:visible}
+.home-order-list .rec{padding:16px}
+.home-categories{margin-top:16px}
+.home-shortcuts .sec-h,.home-orders .sec-h,.home-categories .sec-h{margin-bottom:12px}
+.order-tabs{margin-top:12px}
+.unfixed-card{margin-top:12px;padding:16px}
 
 
 /* Shared component roles use the same Figma type and color tokens on every page. */
@@ -1309,7 +1344,7 @@ window.DATA = {
   const LOGO = '<svg viewBox="0 0 22 30" aria-hidden="true"><path d="M11 1c-4 4-6 8-3 12s2 8-3 14c7-3 10-8 7-13s-2-9 2-13c-1 0-2 0-3 0Z" class="mk-a"/><path d="M14 9c-2 3-1 5 1 8s1 7-3 11c5-2 7-6 5-10s-2-6-1-9Z" class="mk-b"/><\/svg>';
 
   /* ---------- State ---------- */
-  const S = { screen: 'login', params: {}, stack: [], client: null, banner: true, season: '2026', ro: 'All', orderTab: 'Open', financeTab: 'Costs', period: 'All', newsShown: 5, open: {}, lang: 'en', dataConfirmed: false, nsAll: false, pending: [], billFilter: 'All', contractFilter: 'All', loadSearch: '', loadPage: 1 };
+  const S = { screen: 'login', params: {}, stack: [], client: null, banner: true, season: '2026', ro: 'All', orderTab: 'Open', pageSize: 10, financeTab: 'Costs', period: 'All', newsShown: 5, open: {}, lang: 'en', dataConfirmed: false, nsAll: false, pending: [], billFilter: 'All', contractFilter: 'All', loadSearch: '', loadPage: 1 };
   try { if (localStorage.getItem('scandagra-demo-session') === 'active') { S.screen = 'home'; S.client = 'demo-farm'; } } catch {}
   const TABS = [
     { id: 'home', label: 'Overview', icon: 'grid' },
@@ -1318,8 +1353,8 @@ window.DATA = {
     { id: 'offers', label: 'Offers', icon: 'gift' },
     { id: 'more', label: 'More', icon: 'more' }
   ];
-  const TAB_OF = { home: 'home', orders: 'orders', buying: 'buying', offers: 'offers', offer: 'offers', news: 'more', article: 'more', growing: 'more', 'growing-item': 'more', more: 'more', customer: 'more', 'customer-status': 'more', 'debt-reconciliation': 'more', 'company-profile': 'more', users: 'more', support: 'more', profile: 'more', finances: 'home', 'order-detail': 'orders', 'order-docs': 'orders', 'all-prices': 'buying', 'signed-contracts': 'buying', 'grain-contract-detail': 'buying', 'grain-flows': 'buying', 'load-list': 'buying', 'grain-bills': 'buying', 'new-contract': 'buying', summary: 'more', missing: 'more' };
-  const TITLES = { home: 'Overview', orders: 'Orders', buying: 'Grain', offers: 'Offers', offer: 'Offers', growing: 'Growing technologies', news: 'News', more: 'More', customer: "Customer's personal data", 'customer-status': 'Customer status', 'debt-reconciliation': 'Debt reconciliation', 'company-profile': 'Company Profile', users: 'Users & Administrators', support: 'Client service contacts', profile: 'Profile', finances: 'Costs & Income', 'order-detail': 'Order details', 'order-docs': 'Documents', 'all-prices': 'Market prices', 'signed-contracts': 'Signed contracts', 'grain-contract-detail': 'Contract details', 'grain-flows': 'Grain flows', 'load-list': 'Load list with quality', 'new-contract': 'New contract', summary: 'Summary', information: 'Information' };
+  const TAB_OF = { home: 'home', orders: 'orders', 'order-history': 'orders', buying: 'buying', offers: 'offers', offer: 'offers', news: 'more', article: 'more', growing: 'more', 'growing-item': 'more', more: 'more', customer: 'more', 'customer-status': 'more', 'debt-reconciliation': 'more', 'company-profile': 'more', users: 'more', support: 'more', profile: 'more', finances: 'home', 'order-detail': 'orders', 'order-docs': 'orders', 'all-prices': 'buying', 'signed-contracts': 'buying', 'grain-contract-detail': 'buying', 'grain-flows': 'buying', 'load-list': 'buying', 'grain-bills': 'buying', 'new-contract': 'buying', summary: 'more', missing: 'more' };
+  const TITLES = { home: 'Overview', orders: 'Orders', 'order-history': 'Order history', buying: 'Grain', offers: 'Offers', offer: 'Offers', growing: 'Growing technologies', news: 'News', more: 'More', customer: "Customer's personal data", 'customer-status': 'Customer status', 'debt-reconciliation': 'Debt reconciliation', 'company-profile': 'Company Profile', users: 'Users & Administrators', support: 'Client service contacts', profile: 'Profile', finances: 'Costs & Income', 'order-detail': 'Order details', 'order-docs': 'Documents', 'all-prices': 'Market prices', 'signed-contracts': 'Signed contracts', 'grain-contract-detail': 'Contract details', 'grain-flows': 'Grain flows', 'load-list': 'Load list with quality', 'new-contract': 'New contract', summary: 'Summary', information: 'Information' };
   const TOP = ['home', 'orders', 'buying', 'offers', 'more'];
 
   const go = (screen, params = {}, push = true) => {
@@ -1354,7 +1389,7 @@ window.DATA = {
 
   const clientObj = () => D.clients.find((c) => c.id === S.client);
   const ctx = (opts = {}) => {
-    const banner = S.banner && !S.dataConfirmed && !opts.noBanner ? `<div class="banner" role="note">${I('alert', 'sm')}<span class="t">Your personal data needs to be updated<\/span><button class="link" data-act="check-data">Check data<\/button><button class="iconbtn" data-act="hide-banner" aria-label="Hide message">${I('x', 'sm')}<\/button><\/div>` : '';
+    const banner = S.banner && !S.dataConfirmed && !opts.noBanner ? `<div class="banner" role="note">${I('info', 'sm')}<div class="banner-copy"><b class="t">Action required<\/b><span class="banner-desc">Your personal data needs to be updated.<\/span><button class="link" data-act="check-data">Check data<\/button></div><button class="iconbtn" data-act="hide-banner" aria-label="Hide message">${I('x', 'sm')}<\/button><\/div>` : '';
     if (!opts.extra && !banner) return ''; const row = opts.extra ? `<div class="ctx-row">${opts.extra}<\/div>` : ''; return `<div class="ctx">${row}${banner}<\/div>`;
   };
   const foot = () => `<div class="foot"><button data-act="legal" data-t="Privacy policy">Privacy policy<\/button><button data-act="legal" data-t="Conditions">Conditions<\/button><span>2026 © SCANDAGRA<\/span><\/div>`;
@@ -1398,78 +1433,81 @@ window.DATA = {
       : `<div class="empty">${I('search')}<h3>No results found.<\/h3><p>Check the spelling of the client name.<\/p><\/div>`; };
   const noData = () => `<div class="card"><div class="empty">${I('info')}<h3>No data in this prototype<\/h3><p>This prototype uses fictional sample data. Select Demo Farm to explore the screens.<\/p><button class="btn outline sm" data-act="pick-client">Change client<\/button><\/div><\/div>`;
 
-  /* Home (Overview). Same content and functions as the live Overview (finances, recent orders with filter and details,
-     personal-data notice). Only the layout changed, using patterns from Revolut Business (client switcher in the header,
-     one summary card with a clear lead figure, round shortcuts to sections that are not in the bottom navigation) and Stripe (compact figures). */
+  /* Home (Overview): follows the Figma summary hierarchy and keeps shortcuts focused on destinations outside the tab bar. */
   const hello = () => { const h = new Date().getHours(); return h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening'; };
   const fig = (label, value, a, b, ka, kb) => `<div><span class="label">${label}<\/span><b class="num">${eur(value)}<\/b>${sbar(a, a + b)}<span class="xs muted">${ka} ${eur(a)}<\/span><span class="xs muted">${kb} ${eur(b)}<\/span><\/div>`;
   SCREENS.home = () => {
     const o = D.overview;
     const deliveredCount = o.recentOrders.filter((order) => /suspend|approved/i.test(order.status)).length;
     const creditUsed = o.credit.granted ? Math.round((o.credit.used / o.credit.granted) * 100) : 0;
-    const recent = S.orderTab === 'Completed' ? [] : o.recentOrders.slice(0, 1);
+    const filteredRecent = o.recentOrders.filter((order) => S.ro === 'All' || (S.ro === 'Suspended' ? /suspend/i.test(order.status) : /approved/i.test(order.status)));
+    const recent = filteredRecent.slice(0, S.pageSize || 10);
     return `<h1 class="page-title">Overview</h1>${ctx({ noChip: true })}
     <section class="mobile-kpi" aria-label="You owe">
       <div class="mobile-kpi-top"><span class="kpi-icon kpi-fin">${I('euro')}</span><span class="label">You owe</span><button class="iconbtn" data-act="go" data-s="debt-reconciliation" aria-label="View debt details">${I('chevr','sm')}</button></div>
       <div class="mobile-kpi-value num neg">${eur(o.debts.total)}</div>
-      <p class="mobile-kpi-description">Outstanding balance</p>
-      <button class="link" data-act="go" data-s="debt-reconciliation">View details ${I('chevr','sm')}</button>
+      <button class="link" data-act="go" data-s="debt-reconciliation">View invoices ${I('chevr','sm')}</button>
     </section>
     <section class="mobile-kpi" aria-label="Remaining credit">
       <div class="mobile-kpi-top"><span class="kpi-icon kpi-fin">${I('briefcase')}</span><span class="label">Remaining credit</span></div>
       <div class="mobile-kpi-value num">${eur(o.credit.balance)}</div>
+      <p class="mobile-kpi-description credit-description">${eur(o.credit.granted)} limit · ${creditUsed}% used</p>
       <div class="kpi-progress" role="img" aria-label="${creditUsed}% of credit used"><span style="width:${creditUsed}%"></span></div>
-      <div class="kpi-meta"><span>${eur(o.credit.used)} used</span><span>${eur(o.credit.granted)} total</span></div>
     </section>
     <section class="mobile-kpi" aria-label="Products to be delivered">
-      <div class="mobile-kpi-top"><span class="kpi-icon kpi-positive">${I('box')}</span><span class="label">Products to be delivered</span></div>
+      <div class="mobile-kpi-top"><span class="kpi-icon kpi-positive">${I('box')}</span><span class="label">Products to be delivered</span><span class="chip ok">${deliveredCount} active</span></div>
       <div class="mobile-kpi-value">${deliveredCount} <span class="kpi-unit">${deliveredCount === 1 ? 'order' : 'orders'}</span></div>
       <p class="mobile-kpi-description">Open orders in your account</p>
-      <button class="link" data-act="tab" data-t="orders">View orders ${I('chevr','sm')}</button>
+      <button class="link" data-act="tab" data-t="orders">View deliveries ${I('chevr','sm')}</button>
     </section>
-    <section class="home-shortcuts" aria-labelledby="qa-h"><div class="sec-h"><h2 id="qa-h">Quick access</h2><button class="link" data-act="tab" data-t="more">More ${I('chevr','sm')}</button></div>
-      <nav class="qa" aria-label="Shortcuts">
-        ${[['Grain', 'wheat', 'buying'], ['Orders', 'box', 'orders'], ['Offers', 'gift', 'offers'], ['Costs & Income', 'chart', 'finances']].map(([l, ic, sc]) => `<button data-act="go" data-s="${sc}"><span class="qc" aria-hidden="true">${I(ic)}</span><span>${l}</span></button>`).join('')}
+    <section class="home-shortcuts" aria-label="Quick links">
+      <nav class="qa quick-links four" aria-label="Shortcuts">
+        ${[['Special offers', 'gift', 'offers'], ['News', 'news', 'news'], ['Growing technologies', 'sprout', 'growing'], ['Customer information', 'user', 'customer']].map(([l, ic, sc]) => `<button data-act="go" data-s="${sc}"><span class="qc" aria-hidden="true">${I(ic)}</span><span>${l}</span></button>`).join('')}
       </nav>
     </section>
     <section class="sec home-orders" aria-labelledby="ro-h"><div class="sec-h"><h2 id="ro-h">Recent orders</h2><button class="link" data-act="tab" data-t="orders">View all ${I('chevr', 'sm')}</button></div>
-      <div class="seg order-tabs" role="tablist" aria-label="Recent orders"><button role="tab" aria-selected="${S.orderTab !== 'Completed'}" data-act="order-tab" data-v="Open">Open</button><button role="tab" aria-selected="${S.orderTab === 'Completed'}" data-act="order-tab" data-v="Completed">Completed</button></div>
-      <div class="card home-order-list">${recent.length ? recent.map(orderCard).join('') : `<div class="empty">${I('doc')}<h3>No completed orders</h3><p>Completed orders will appear here when available.</p></div>`}</div>
+      <div class="seg order-tabs" role="tablist" aria-label="Recent orders">${['All','Approved','Suspended'].map((t) => `<button role="tab" aria-selected="${S.ro === t}" data-act="ro" data-v="${t}">${t}</button>`).join('')}</div>
+      <div class="home-order-list">${recent.length ? recent.map(orderCard).join('') : `<div class="card"><div class="empty">${I('doc')}<h3>No ${S.ro.toLowerCase()} orders</h3><p>Orders matching this status will appear here.</p><button class="btn outline sm" data-act="ro" data-v="All">Show all orders</button></div></div>`}</div>
+      <div class="orders-pagination"><span>Showing ${recent.length ? '1–' + recent.length : '0'} of ${filteredRecent.length}</span><button class="page-size" data-act="page-size">${S.pageSize || 10} / page ${I('chevd','sm')}</button></div>
     </section>
-    <section class="home-categories" aria-labelledby="cat-h"><div class="sec-h"><h2 id="cat-h">Costs &amp; Income</h2><button class="link" data-act="go" data-s="finances">View details ${I('chevr','sm')}</button></div>
-      <div class="fin-grid">
-        <button class="fin-tile cost" data-act="go" data-s="finances" data-kind="Costs"><span class="fin-icon">${I('receipt','sm')}</span><b>Costs</b><span>Transaction data unavailable</span></button>
-        <button class="fin-tile income" data-act="go" data-s="finances" data-kind="Income"><span class="fin-icon">${I('chart','sm')}</span><b>Income</b><span>Transaction data unavailable</span></button>
-      </div>
-    </section>${foot()}`;
+    ${foot()}`;
   };
   /* Orders */
-  /* Orders tab. Submenu order as on live: Open outstanding sell orders, Bills, Seed certificates, Pending, Cancelled, Closed orders.
-     Patterns: Shopify orders (status filter + list), Lloyds / Public (documents as their own group). */
+  /* Orders: open sell orders first, followed by documents and order-history shortcuts, as in Figma. */
   SCREENS.orders = () => {
     const o = D.overview;
-    const tabs = ['Open', 'Pending', 'Cancelled', 'Closed'];
     const openRows = o.recentOrders.filter((r) => S.ro === 'All' || (S.ro === 'Suspended' ? /suspend/i.test(r.status) : /approved/i.test(r.status)));
-    const rows = S.orderTab === 'Open' ? openRows : [];
     return `<h1 class="page-title">Orders</h1>${ctx({ noBanner: true })}
-      <div class="seg order-tabs" role="tablist" aria-label="Order status">${tabs.map((t) => `<button role="tab" aria-selected="${S.orderTab === t}" data-act="order-tab" data-v="${t}">${t}</button>`).join('')}</div>
-      ${S.orderTab === 'Open' ? `<div class="seg" role="tablist" aria-label="Open order filter" style="margin:var(--space-10) 0">${['All','Approved','Suspended'].map((t) => `<button role="tab" aria-selected="${S.ro === t}" data-act="ro" data-v="${t}">${t}</button>`).join('')}</div>
-        <section aria-labelledby="open-order-heading"><div class="sec-h"><h2 id="open-order-heading">Open outstanding sell orders</h2></div><div class="card">${rows.length ? rows.map(orderCard).join('') : `<div class="empty">${I('doc')}<h3>No ${S.ro.toLowerCase()} orders</h3><p>Try another status filter.</p><button class="btn outline sm" data-act="ro" data-v="All">Show all orders</button></div>`}</div></section>`
-        : `<div class="card"><div class="empty">${I('doc')}<h3>No ${S.orderTab.toLowerCase()} orders</h3><p>There are no ${S.orderTab.toLowerCase()} orders in the available prototype data.</p></div></div>`}
-      <section class="sec" aria-labelledby="docs-heading"><div class="sec-h"><h2 id="docs-heading">Documents</h2></div><div class="card"><div class="list">
-        <button class="li" data-act="go" data-s="order-docs" data-kind="Bills"><span class="ic">${I('receipt')}</span><span class="t"><b>Bills</b><span>Invoices and payment details</span></span>${I('chevr','sm chev')}</button>
-        <button class="li" data-act="go" data-s="order-docs" data-kind="Seed certificates"><span class="ic">${I('doc')}</span><span class="t"><b>Seed certificates</b><span>Certificates and downloadable documents</span></span>${I('chevr','sm chev')}</button>
-      </div></div></section>${foot()}`;
+      <section aria-labelledby="open-order-heading"><div class="sec-h"><h2 id="open-order-heading">Open outstanding sell orders</h2></div>
+        <div class="seg order-tabs" role="tablist" aria-label="Order status">${['All','Approved','Suspended'].map((t) => `<button role="tab" aria-selected="${S.ro === t}" data-act="ro" data-v="${t}">${t}</button>`).join('')}</div>
+        <div class="home-order-list">${openRows.length ? openRows.map(orderCard).join('') : `<div class="card"><div class="empty">${I('doc')}<h3>No ${S.ro.toLowerCase()} orders</h3><p>Try another status filter.</p><button class="btn outline sm" data-act="ro" data-v="All">Show all orders</button></div></div>`}</div>
+        <button class="link all-orders-link" data-act="ro" data-v="All">See all open outstanding sell orders ${I('chevr','sm')}</button>
+      </section>
+      <section class="sec order-links" aria-labelledby="docs-heading"><div class="sec-h"><h2 id="docs-heading">Documents</h2></div><nav class="qa quick-links two" aria-label="Documents">
+        <button data-act="go" data-s="order-docs" data-kind="Bills"><span class="qc">${I('receipt')}</span><span>Bills</span></button>
+        <button data-act="go" data-s="order-docs" data-kind="Seed certificates"><span class="qc">${I('doc')}</span><span>Seed certificates</span></button>
+      </nav></section>
+      <section class="sec order-links" aria-labelledby="history-heading"><div class="sec-h"><h2 id="history-heading">Order history</h2></div><nav class="qa quick-links three" aria-label="Order history">
+        ${[['Pending orders','cart','Pending'],['Cancelled orders','x','Cancelled'],['Closed orders','check','Closed']].map(([l,ic,status])=>`<button data-act="go" data-s="order-history" data-status="${status}"><span class="qc">${I(ic)}</span><span>${l}</span></button>`).join('')}
+      </nav></section>${foot()}`;
   };
   const orderCard = (r) => { const k = 'ro-' + r.number; const open = !!S.open[k];
-    return `<article class="rec"><div class="rec-top"><div style="min-width:0"><b>${esc(r.product)}<\/b><div class="meta"><span>Number: <b>${r.number}<\/b><\/span><\/div><\/div><div class="amt">${eur(r.net)}<\/div><\/div>
-      <div style="margin-top:var(--space-8);display:flex;gap:var(--space-8);flex-wrap:wrap;align-items:center"><span class="chip warn">${esc(r.status)}<\/span><span class="xs muted">Deadline ${r.deadline}<\/span><\/div>
-      <button class="x-btn" data-act="toggle" data-k="${k}" aria-expanded="${open}" aria-controls="${k}">${open ? 'Hide details' : 'Show details'} ${I('chevd', 'sm')}<\/button><button class="link" data-act="go" data-s="order-detail" data-id="${r.number}">View order details ${I('chevr','sm')}<\/button>
+    const tone = /approved/i.test(r.status) ? 'success' : /suspend|pending/i.test(r.status) ? 'warn' : '';
+    return `<article class="rec order-summary"><div class="rec-top"><button class="order-number" data-act="go" data-s="order-detail" data-id="${r.number}">${esc(r.number)}<\/button><span class="chip ${tone}">${esc(r.status)}<\/span><\/div>
+      <button class="order-product" data-act="go" data-s="order-detail" data-id="${r.number}">${esc(r.product)}<\/button>
+      <div class="order-summary-rows"><div><span>Quantity<\/span><b>${r.quantity.toLocaleString('en-US')} ${esc(r.unit)}<\/b><\/div><div><span>Deadline<\/span><b>${esc(r.deadline)}<\/b><\/div><\/div>
+      <button class="x-btn" data-act="toggle" data-k="${k}" aria-expanded="${open}" aria-controls="${k}">${open ? 'Hide details' : 'Show details'} ${I('chevd', 'sm')}<\/button>
       <div class="x-body" id="${k}" ${open ? '' : 'hidden'}><div class="rows">
         <div class="row"><span>Product name<\/span><b>${esc(r.product)}<\/b><\/div><div class="row"><span>Unit<\/span><b>${r.unit}<\/b><\/div>
         <div class="row"><span>Quantity<\/span><b>${r.quantity.toLocaleString('en-US')}<\/b><\/div><div class="row"><span>The unit price<\/span><b>${eur(r.unitPrice)}<\/b><\/div>
-        <div class="row"><span>Deadline<\/span><b>${r.deadline}<\/b><\/div><div class="row"><span>Delivery balance<\/span><b>${r.deliveryBalance}<\/b><\/div>
-        <div class="row total"><span>Net amount<\/span><b>${eur(r.net)}<\/b><\/div><\/div><\/div><\/article>`; };
+        <div class="row"><span>Deadline<\/span><b>${esc(r.deadline)}<\/b><\/div><div class="row"><span>Delivery balance<\/span><b>${r.deliveryBalance}<\/b><\/div>
+        <div class="row total"><span>Net amount<\/span><b>${eur(r.net)}<\/b><\/div><button class="link" data-act="go" data-s="order-detail" data-id="${r.number}">View order details ${I('chevr','sm')}<\/button><\/div><\/div><\/article>`; };
+  SCREENS['order-history'] = () => {
+    const status = S.params.status || 'Pending';
+    const title = `${status} orders`;
+    const rows = D.overview.recentOrders.filter((r) => status === 'Closed' ? /closed|completed/i.test(r.status) : new RegExp(status, 'i').test(r.status));
+    return `<h1 class="page-title">${title}</h1>${ctx({ noBanner: true })}<section aria-labelledby="history-status"><div class="sec-h"><h2 id="history-status">${title}</h2><span class="meta">${rows.length}</span></div>${rows.length ? rows.map(orderCard).join('') : `<div class="card"><div class="empty">${I('doc')}<h3>No ${status.toLowerCase()} orders</h3><p>${status} orders will appear here when available.</p></div></div>`}</section>${foot()}`;
+  };
 
   /* Buying grain */
   /* Buying grain. Patterns: TradingView / Copilot (position summary with one allocation bar, then Positions | Orders tabs),
@@ -1477,16 +1515,16 @@ window.DATA = {
   const tq = (v) => parseFloat(String(v).replace(/\s/g, '')) || 0;
   SCREENS.buying = () => { const g = D.grain; S.bt = S.bt || 'unfixed';
     const seasonTabs = `<div class="seg" role="tablist" aria-label="Season">${g.seasons.map((s) => `<button role="tab" aria-selected="${S.season === s}" data-act="season" data-v="${s}">${s} season${s === '2027' ? ' <span class="new">New<\/span>' : ''}<\/button>`).join('')}<\/div>`;
-    if (S.season !== '2026') return `<h1 class="page-title">Buying grain<\/h1>${ctx()}${seasonTabs}<div class="card" style="margin-top:var(--space-12)"><div class="empty">${I('info')}<h3>2027 season<\/h3><p>No data for the 2027 season in this prototype.<\/p><\/div><\/div>${foot()}`;
+    if (S.season !== '2026') return `<h1 class="page-title">Buying grain<\/h1>${ctx({ noBanner: true })}${seasonTabs}<div class="card" style="margin-top:var(--space-12)"><div class="empty">${I('info')}<h3>2027 season<\/h3><p>No data for the 2027 season in this prototype.<\/p><\/div><\/div>${foot()}`;
     const pos = Object.fromEntries(g.position.map((m) => [m.key, m])); const total = pos['Total quantity']; const fixed = pos['Fixed quantities']; const unf = pos['Unfixed quantities']; const tgt = pos['Active target price orders'];
     const unfT = sum(g.unfixed, (c) => c.available);
-    return `<h1 class="page-title">Buying grain<\/h1>${ctx()}${seasonTabs}
+    return `<h1 class="page-title">Buying grain<\/h1>${ctx({ noBanner: true })}${seasonTabs}
     <section class="card acct" style="margin-top:var(--space-12)" aria-labelledby="pos-h"><h2 id="pos-h" class="label">My position · Total quantity<\/h2>
       <div class="big num">${total.value}<\/div>
       <div class="stack" role="img" aria-label="Fixed ${fixed.pct}%, unfixed ${unf.pct}%, active target price orders ${tgt.pct}%"><i class="s" style="width:${fixed.pct}%"><\/i><i class="p" style="width:${unf.pct}%"><\/i><i class="e" style="width:${tgt.pct}%"><\/i><\/div>
       <div class="legend fin-legend pos-legend"><div><span class="k s">Fixed quantities<\/span><b class="num">${fixed.value} · ${fixed.pct}%<\/b><\/div><div><span class="k p">Unfixed quantities<\/span><b class="num">${unf.value} · ${unf.pct}%<\/b><\/div><div><span class="k e">Active target price orders<\/span><b class="num">${tgt.value} · ${tgt.pct}%<\/b><\/div><\/div>
     <\/section>
-    ${g.unfixed.length ? `<div class="notice warn" style="margin-top:var(--space-12)">${I('alert', 'sm')}<div><b>Unfixed quantities: ${unf.value}<\/b><br>Active unfixed contracts: ${g.unfixed.length} · Price fixation deadline ${g.unfixed[0].deadline}<br><button class="link" data-act="bt-go" data-v="unfixed">Fix the price or create an order<\/button><\/div><\/div>` : ''}
+    ${g.unfixed.length ? `<article class="card unfixed-card" role="note"><div class="unfixed-heading">${I('alert','sm')}<b>Unfixed quantities<\/b><\/div><div class="unfixed-amount num">${nf2.format(unfT)} t<\/div><p>${g.unfixed.length} active unfixed contracts<\/p><p>Price fixation deadline ${g.unfixed[0].deadline}<\/p><button class="link" data-act="bt-go" data-v="unfixed">Fix the price or create an order ${I('chevr','sm')}<\/button><\/article>` : ''}
     <section class="card" style="margin-top:var(--space-12)" aria-labelledby="mp-h"><div class="card-h"><h3 id="mp-h">Market prices <span class="chip live" style="margin-left:var(--space-6)">LIVE<\/span><\/h3><span class="xs muted" aria-live="off">Next update in: <b id="cd">20<\/b> sec<\/span><\/div>
       ${g.prices.map((p, i) => `<div class="qrow"><span class="cico ${i ? 'g' : ''}">${I(p.icon)}<\/span><span class="nm"><b>${p.crop}<\/b><span>MATIF · ${p.month}<\/span><\/span>${spark(i + 2, 64, 28)}<span class="qv"><b class="num">€${nf2.format(p.price)}<small>/t<\/small><\/b><span class="${p.change < 0 ? 'neg' : 'up'}">${p.change < 0 ? '-' : '+'}€${nf2.format(Math.abs(p.change))} (${p.pct.toFixed(2)}%)<\/span><\/span><\/div>`).join('')}
       <div class="qfoot"><span class="xs"><b>Live MATIF<\/b> · <b class="up"><i class="live-dot" aria-hidden="true"><\/i>${g.matif.status}<\/b> <span class="muted">· ${g.matif.note}<\/span><\/span><button class="link" data-act="go" data-s="all-prices">View all prices ${I('chevr', 'sm')}<\/button><\/div>
@@ -1498,11 +1536,13 @@ window.DATA = {
         <div class="card">${(S.nsAll ? g.notSigned : g.notSigned.slice(0, 4)).map((n) => `<div class="rec"><div class="rec-top"><div><b>${n.product}<\/b> <span class="muted">(${n.month})<\/span><div class="meta"><span>Created: <b>${n.created}<\/b><\/span><\/div><\/div><div class="amt" style="font:var(--text-small-bold);letter-spacing:var(--text-small-bold-tracking)">${n.qty}<\/div><\/div><div style="margin-top:var(--space-8)"><span class="chip ${n.type === 'Fixed price' ? 'brand' : 'warn'} plain">${n.type}<\/span><\/div><\/div>`).join('')}
         ${g.notSigned.length > 4 ? `<div class="pad" style="padding-top:0"><button class="btn outline block" data-act="ns-all">${S.nsAll ? 'Show fewer' : `Show all ${g.notSigned.length}`}<\/button><\/div>` : ''}<\/div><\/div>`}
     <\/section>
-    <section class="sec"><button class="btn primary block" data-act="go" data-s="new-contract">Create a new contract</button></section>
-    <section class="sec" aria-labelledby="grain-activity-h"><div class="sec-h"><h2 id="grain-activity-h">Grain activity</h2></div><div class="card"><div class="list">
-      <button class="li" data-act="go" data-s="grain-flows"><span class="ic">${I('wheat')}</span><span class="t"><b>Grain flows</b><span>Contracts and delivery progress</span></span>${I('chevr','sm chev')}</button>
-      <button class="li" data-act="go" data-s="load-list"><span class="ic">${I('receipt')}</span><span class="t"><b>Load list with quality</b><span>Delivery and quality records</span></span>${I('chevr','sm chev')}</button>
-      <button class="li" data-act="go" data-s="grain-bills"><span class="ic">${I('doc')}</span><span class="t"><b>Bills</b><span>Grain purchase invoices</span></span>${I('chevr','sm chev')}</button>
+    <section class="sec" aria-labelledby="grain-activity-h"><div class="sec-h"><h2 id="grain-activity-h">More in Buying grain</h2></div><div class="card"><div class="list">
+      <button class="li" data-act="tab" data-t="buying"><span class="ic">${I('grid')}</span><span class="t"><b>Overview</b></span>${I('chevr','sm chev')}</button>
+      <button class="li" data-act="go" data-s="signed-contracts"><span class="ic">${I('doc')}</span><span class="t"><b>Contracts</b></span>${I('chevr','sm chev')}</button>
+      <button class="li" data-act="go" data-s="new-contract"><span class="ic">${I('plus')}</span><span class="t"><b>Create a new contract</b></span>${I('chevr','sm chev')}</button>
+      <button class="li" data-act="go" data-s="grain-flows"><span class="ic">${I('wheat')}</span><span class="t"><b>Grain flows</b></span>${I('chevr','sm chev')}</button>
+      <button class="li" data-act="go" data-s="load-list"><span class="ic">${I('receipt')}</span><span class="t"><b>Load list with quality</b></span>${I('chevr','sm chev')}</button>
+      <button class="li" data-act="go" data-s="grain-bills"><span class="ic">${I('doc')}</span><span class="t"><b>Bills</b></span>${I('chevr','sm chev')}</button>
     </div></div></section>${foot()}`; };
   const endsIn = (until) => { const d = Math.ceil((Date.parse(until.replace(',', '')) + 864e5 - Date.now()) / 864e5); return d >= 0 && d <= 14 ? `<span class="chip warn">${d <= 1 ? 'Ends today' : `Ends in ${d} days`}<\/span>` : ''; };
   const contractCard = (c) => { const k = 'ct-' + c.no; const open = !!S.open[k];
@@ -1577,8 +1617,13 @@ window.DATA = {
       { title: 'Client service', labels: ['Client service contacts'] }
     ];
     const byLabel = (label) => D.menu.find((m) => m.label === label);
+    const support = D.support;
     return `<h1 class="page-title">More</h1>
-      ${groups.map((g) => `<section class="sec"><div class="sec-h"><h2>${g.title}</h2></div><div class="card"><div class="list">${g.labels.map((label) => moreRow(byLabel(label))).join('')}</div></div></section>`).join('')}<section class="sec"><div class="card pad"><h2 class="panel-h">Use on iPhone</h2><p class="small muted">Open this web app in Safari, tap Share, then choose <b>Add to Home Screen</b> for an app-like shortcut.</p></div></section>${foot()}`;
+      ${groups.slice(0,2).map((g) => `<section class="sec"><div class="sec-h"><h2>${g.title}</h2></div><div class="card"><div class="list">${g.labels.map((label) => moreRow(byLabel(label))).join('')}</div></div></section>`).join('')}
+      <section class="sec"><div class="sec-h"><h2>Client service</h2></div><div class="card"><div class="list">
+        <a class="li" href="tel:${support.phone.replace(/\s/g, '')}"><span class="ic">${I('phone')}</span><span class="t"><b>${esc(support.phone)}</b><span>Call client service</span></span>${I('chevr','sm chev')}</a>
+        <a class="li" href="mailto:${support.email}"><span class="ic">${I('mail')}</span><span class="t"><b>${esc(support.email)}</b><span>Send an email</span></span>${I('chevr','sm chev')}</a>
+      </div></div></section>${foot()}`;
   };
 
   /* Customer's personal data */
@@ -2031,7 +2076,7 @@ window.DATA = {
     if (b.closest('.sheet') && a === 'choose-client') return; /* handled by the sheet */
     switch (a) {
       case 'tab': return tab(b.dataset.t);
-      case 'go': return go(b.dataset.s, { id: b.dataset.id, n: b.dataset.n, kind: b.dataset.kind });
+      case 'go': return go(b.dataset.s, { id: b.dataset.id, n: b.dataset.n, kind: b.dataset.kind, status: b.dataset.status, channel: b.dataset.channel });
       case 'bill-download': { const x=BILL_ROWS[+b.dataset.index]; const csv=['Invoice date,Due date,Subtotal ex VAT,VAT,Total,Status',x.join(',')].join('\n'); const url=URL.createObjectURL(new Blob([csv],{type:'text/csv'})); const a=document.createElement('a');a.href=url;a.download=`sample-invoice-${b.dataset.index}.csv`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);return toast('Sample invoice downloaded as CSV.'); }
       case 'bill-filter': S.billFilter=b.dataset.v; return render();
       case 'contract-filter': S.contractFilter=b.dataset.v; return render();
@@ -2045,6 +2090,7 @@ window.DATA = {
       case 'hide-banner': S.banner = false; return render();
       case 'check-data': return go('customer');
       case 'ro': S.ro = b.dataset.v; return render();
+      case 'page-size': return sheet({ title: 'Orders per page', body: `<div class="list">${[10,20,50,100].map((n) => `<button class="li" data-page-size="${n}" aria-current="${(S.pageSize || 10) === n ? 'true' : 'false'}"><span class="t"><b>${n} orders</b></span>${(S.pageSize || 10) === n ? I('check','sm') : I('chevr','sm chev')}</button>`).join('')}</div>`, onOpen: (el, close) => el.querySelectorAll('[data-page-size]').forEach((item) => { item.onclick = (ev) => { ev.stopPropagation(); S.pageSize = Number(item.dataset.pageSize); close(); render(); }; }) });
       case 'order-tab': S.orderTab = b.dataset.v; S.ro = 'All'; return render();
       case 'finance-tab': S.financeTab = b.dataset.kind; S.params = { kind: b.dataset.kind }; return render();
       case 'bt': S.bt = b.dataset.v; render(); { const t = $(`[data-act="bt"][data-v="${b.dataset.v}"]`); t && t.focus(); } return;
