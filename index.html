@@ -954,7 +954,7 @@ textarea.input{resize:vertical;min-height:calc(var(--size-control) * 2)}
 
   /* Figma typography roles */
   --size-bottom-nav:76px;
-  --radius-card:8px;
+  --radius-card:14px;
   --shadow-card:0 1px 3px #0000001A,0 -1px 6px #0000000F;
   --focus-outline:2px solid #E07A16;
   --text-display:700 28px/34px "DM Sans",system-ui,sans-serif;
@@ -987,6 +987,7 @@ textarea.input{resize:vertical;min-height:calc(var(--size-control) * 2)}
   --text-label-tracking:0;
   --text-quick-link:500 13px/18px "DM Sans",system-ui,sans-serif;
   --text-quick-link-tracking:0;
+  --text-navigation:600 11px/16px "DM Sans",system-ui,sans-serif;
   --text-control:500 15px/20px "DM Sans",system-ui,sans-serif;
   --text-control-selected:600 15px/20px "DM Sans",system-ui,sans-serif;
   --color-control-bg:#F1F2F4;
@@ -1000,44 +1001,44 @@ body{font-family:var(--font-family);background:var(--color-bg)}
 .page-title{margin:8px 0 16px}
 .topbar{background:var(--color-surface)}
 .hh{padding-left:16px}
-.hh-client{display:flex;align-items:center;gap:8px;min-width:0;max-width:calc(100% - 60px);min-height:44px;padding:0;border:0;background:none;color:var(--color-text);font:600 16px/22px "DM Sans",system-ui,sans-serif;cursor:pointer}
+.hh-client{display:flex;align-items:center;gap:8px;min-width:0;max-width:calc(100% - 60px);min-height:44px;padding:0;border:0;background:none;color:var(--color-text);font:var(--text-title);cursor:pointer}
 .hh-client span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.mobile-kpi{padding:20px;margin:0 0 12px;background:var(--color-surface);border-radius:8px;box-shadow:var(--shadow-card)}
+.mobile-kpi{padding:20px;margin:0 0 12px;background:var(--color-surface);border-radius:var(--radius-card);box-shadow:var(--shadow-card)}
 .mobile-kpi-top{display:flex;align-items:center;gap:10px;min-height:44px}
-.mobile-kpi-top .label{flex:1;font:500 12px/16px "DM Sans",system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--color-text-secondary)}
+.mobile-kpi-top .label{flex:1;font:var(--text-caption-strong);letter-spacing:.04em;text-transform:uppercase;color:var(--color-text-secondary)}
 .kpi-icon{width:44px;height:44px;display:grid;place-items:center;flex:none;border-radius:12px}
 .kpi-icon .ico{width:22px;height:22px}
 .kpi-fin{background:var(--color-brand-tint);color:#5C3A26}
 .kpi-positive{background:var(--color-success-bg);color:var(--color-success)}
 .mobile-kpi .iconbtn{width:44px;height:44px}
-.mobile-kpi-value{margin-top:8px;color:var(--color-text);font:700 28px/34px "DM Sans",system-ui,sans-serif;letter-spacing:-.4px;font-variant-numeric:tabular-nums}
+.mobile-kpi-value{margin-top:8px;color:var(--color-text);font:var(--text-amount);letter-spacing:var(--text-amount-tracking);font-variant-numeric:tabular-nums}
 .mobile-kpi-value.neg{color:var(--color-error-text)}
-.kpi-unit{font:500 14px/20px "DM Sans",system-ui,sans-serif;letter-spacing:0;color:var(--color-text-secondary)}
-.mobile-kpi-description{margin:4px 0 8px;font:400 14px/20px "DM Sans",system-ui,sans-serif;color:var(--color-text-secondary)}
+.kpi-unit{font:var(--text-small-strong);letter-spacing:var(--text-small-strong-tracking);color:var(--color-text-secondary)}
+.mobile-kpi-description{margin:4px 0 8px;font:var(--text-body);color:var(--color-text-secondary)}
 .mobile-kpi .link{margin-top:6px;color:var(--color-brand)}
 .kpi-progress{height:8px;margin-top:12px;overflow:hidden;border-radius:999px;background:var(--color-track)}
 .kpi-progress span{display:block;height:100%;border-radius:inherit;background:var(--color-brand)}
-.kpi-meta{display:flex;justify-content:space-between;gap:12px;margin-top:8px;color:var(--color-text-secondary);font:400 12px/16px "DM Sans",system-ui,sans-serif}
+.kpi-meta{display:flex;justify-content:space-between;gap:12px;margin-top:8px;color:var(--color-text-secondary);font:var(--text-caption)}
 .home-shortcuts{margin-top:24px}
 .home-shortcuts .sec-h,.home-orders .sec-h,.home-categories .sec-h{margin-bottom:12px}
-.home-shortcuts .qa{margin:0;padding:16px 8px;background:var(--color-surface);border-radius:8px;box-shadow:var(--shadow-card)}
-.qa button{font:500 13px/18px "DM Sans",system-ui,sans-serif;letter-spacing:0}
+.home-shortcuts .qa{margin:0;padding:16px 8px;background:var(--color-surface);border-radius:var(--radius-card);box-shadow:var(--shadow-card)}
+.qa button{font:var(--text-quick-link);letter-spacing:var(--text-quick-link-tracking)}
 .qa .qc{background:var(--color-surface-subtle);color:var(--color-brand);border-radius:12px}
 .home-orders{margin-top:24px}
 .home-order-list{margin-top:12px;overflow:hidden}
 .home-order-list .rec{padding:16px}
 .home-categories{margin-top:24px}
-.banner{position:relative;align-items:flex-start;gap:12px;padding:16px 12px 16px 16px;border:1px solid var(--color-border);border-left:3px solid var(--color-brand);border-radius:4px;background:var(--color-surface);box-shadow:var(--shadow-card);color:var(--color-text);font:400 14px/20px "DM Sans",system-ui,sans-serif}
+.banner{position:relative;align-items:flex-start;gap:12px;padding:16px 12px 16px 16px;border:1px solid var(--color-border);border-left:3px solid var(--color-brand);border-radius:4px;background:var(--color-surface);box-shadow:var(--shadow-card);color:var(--color-text);font:var(--text-body)}
 .banner .ico{width:24px;height:24px;flex:none;color:var(--color-brand)}
-.banner .t{font:600 16px/22px "DM Sans",system-ui,sans-serif;color:var(--color-text)}
-.banner button.link{min-height:36px;color:var(--color-brand);font:600 14px/20px "DM Sans",system-ui,sans-serif}
+.banner .t{font:var(--text-title);color:var(--color-text)}
+.banner button.link{min-height:36px;color:var(--color-brand);font:var(--text-small-bold)}
 .banner .iconbtn{width:36px;height:36px;color:var(--color-text-secondary)}
-@media(max-width:390px){.mobile-kpi{padding:18px}.home-shortcuts .qa{padding:12px 4px}.qa{gap:4px}.qa button{font-size:12px}.qa .qc{width:40px;height:40px}}
+@media(max-width:390px){.mobile-kpi{padding:18px}.home-shortcuts .qa{padding:12px 4px}.qa{gap:4px}.qa button{font:var(--text-quick-link)}.qa .qc{width:40px;height:40px}}
 
 
 /* Shared component roles use the same Figma type and color tokens on every page. */
 .bnav{height:var(--size-bottom-nav);background:var(--color-surface);border-color:var(--color-border)}
-.bnav button,.bnav button[aria-current="page"]{font:600 11px/16px "DM Sans",system-ui,sans-serif;letter-spacing:0}
+.bnav button,.bnav button[aria-current="page"]{font:var(--text-navigation);letter-spacing:0}
 .bnav button{color:var(--color-text-secondary)}
 .bnav button[aria-current="page"]{background:var(--color-brand-wash);color:var(--color-brand)}
 .bnav button[aria-current="page"] .ico{color:var(--color-brand)}
